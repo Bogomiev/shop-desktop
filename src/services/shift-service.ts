@@ -16,7 +16,7 @@ export default class ShiftService {
         return $api.get<ShiftResponse>('shifts', { params: { lat, lon } })
     }
 
-    static hiftsDefault: ShiftsData = {
+    static shiftsDefault: ShiftsData = {
         shopId: '',
         shopName: '<>',
         address: '<>',

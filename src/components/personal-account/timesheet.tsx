@@ -1,6 +1,16 @@
 import { BiSolidLeftArrow, BiSolidRightArrow } from 'react-icons/bi'
-import { ITimesheetProps } from 'models/timesheet'
+import { ITimesheetProps, TimesheetDayColor } from 'models/timesheet'
 import { SpinSceleton } from '../ui/spin-skeleton'
+
+const timesheetDayColorClass: Record<TimesheetDayColor, string> = {
+    'timesheet-dayoff': 'bg-timesheet-dayoff',
+    'timesheet-planned': 'bg-timesheet-planned',
+    'timesheet-done': 'bg-timesheet-done',
+    'timesheet-absenteeism': 'bg-timesheet-absenteeism',
+    'timesheet-vacation': 'bg-timesheet-vacation',
+    'timesheet-sickleave': 'bg-timesheet-sickleave',
+    'timesheet-businesstrip': 'bg-timesheet-businesstrip',
+}
 
 export const Timesheet: React.FC<ITimesheetProps> = (
     props: ITimesheetProps
@@ -49,7 +59,7 @@ export const Timesheet: React.FC<ITimesheetProps> = (
                                 {day.currentMonth ? (
                                     <button
                                         type="button"
-                                        className={`bg-${props.colorOfDay(day)} mx-auto m-2 flex size-7 rounded-full items-center justify-center text-primary text-xs font-semibold hover:text-blue-600`}
+                                        className={`${timesheetDayColorClass[props.colorOfDay(day)]} mx-auto m-2 flex size-7 rounded-full items-center justify-center text-primary text-xs font-semibold hover:text-blue-600`}
                                     >
                                         <time dateTime="#_">{day.day}</time>
                                     </button>

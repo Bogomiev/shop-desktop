@@ -1,6 +1,15 @@
 import { ICalendarDay } from 'services/calendar/calendar-generator-service'
 import { IUser } from './user'
 
+export type TimesheetDayColor =
+    | 'timesheet-dayoff'
+    | 'timesheet-planned'
+    | 'timesheet-done'
+    | 'timesheet-absenteeism'
+    | 'timesheet-vacation'
+    | 'timesheet-sickleave'
+    | 'timesheet-businesstrip'
+
 export interface ITimesheetProps {
     isLoading: boolean
     user: IUser
@@ -8,7 +17,7 @@ export interface ITimesheetProps {
     periodPresentation: string
     days: ITimesheetDay[]
     changePeriodHandler: (month: number) => void
-    colorOfDay: (day: ITimesheetDay) => void
+    colorOfDay: (day: ITimesheetDay) => TimesheetDayColor
 }
 
 export interface ITimesheetData {

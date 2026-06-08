@@ -1,4 +1,4 @@
-import 'App.css'
+import './App.css'
 import { BrowserRouter } from 'react-router-dom'
 import { AlertProvider } from 'components'
 import { AppContainer } from 'modules/app'

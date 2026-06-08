@@ -10,7 +10,7 @@ import { Store } from 'store/store'
 
 export const ShiftsContainer: React.FC = () => {
     const geo = GeoService.Store((state) => state.geo)
-    const shiftsDefault = ShiftService.hiftsDefault
+    const shiftsDefault = ShiftService.shiftsDefault
     const { data, isError, isLoading } = useShifts()
     const navigate = useNavigate()
     const closeShift = useCloseShift()

@@ -33,7 +33,7 @@ $api.interceptors.response.use(
         const originalRequest = error.config
         const refreshToken = localStorage.getItem('refreshToken')
         if (
-            error.response.status === 401 &&
+            error.response?.status === 401 &&
             error.config &&
             !error.config._isRetry &&
             refreshToken
