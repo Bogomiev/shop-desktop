@@ -1,45 +1,30 @@
 const TimesheetLegend: React.FC = () => {
+    const items = [
+        ['bg-timesheet-dayoff', 'выходной'],
+        ['bg-timesheet-planned', 'запланировано'],
+        ['bg-timesheet-done', 'выполнено'],
+        ['bg-timesheet-absenteeism', 'невыход'],
+        ['bg-timesheet-vacation', 'отпуск'],
+        ['bg-timesheet-sickleave', 'больничный'],
+        ['bg-timesheet-businesstrip', 'командировка'],
+    ]
+
     return (
-        <>
-            <div className="grid grid-cols-2 mt-2 text-xs">
-                <div className="flex place-content-center">
-                    <div>
-                        <div className="flex">
-                            <div className="rounded-full h-2 w-2 bg-timesheet-dayoff mt-1.5 mr-1" />
-                            <span>выходной</span>
-                        </div>
-                        <div className="flex">
-                            <div className="rounded-full h-2 w-2 bg-timesheet-planned mt-1.5 mr-1" />
-                            <span>запланировано</span>
-                        </div>
-                        <div className="flex">
-                            <div className="rounded-full h-2 w-2 bg-timesheet-done mt-1.5 mr-1" />
-                            <span>выполнено</span>
-                        </div>
-                        <div className="flex">
-                            <div className="rounded-full h-2 w-2 bg-timesheet-absenteeism mt-1.5 mr-1" />
-                            <span>невыход</span>
-                        </div>
-                    </div>
-                </div>
-                <div className="flex place-content-center">
-                    <div>
-                        <div className="flex">
-                            <div className="rounded-full h-2 w-2 bg-timesheet-vacation mt-1.5 mr-1" />
-                            <span>отпуск</span>
-                        </div>
-                        <div className="flex">
-                            <div className="rounded-full h-2 w-2 bg-timesheet-sickleave mt-1.5 mr-1" />
-                            <span>больничный</span>
-                        </div>
-                        <div className="flex">
-                            <div className="rounded-full h-2 w-2 bg-timesheet-businesstrip mt-1.5 mr-1" />
-                            <span>командировка</span>
-                        </div>
-                    </div>
-                </div>
+        <div className="mx-auto mt-3 w-full max-w-md rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+            <div className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                Обозначения
             </div>
-        </>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-gray-600">
+                {items.map(([colorClass, label]) => (
+                    <div key={label} className="flex items-center gap-2">
+                        <div
+                            className={`size-2.5 rounded-full ${colorClass}`}
+                        />
+                        <span>{label}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
     )
 }
 

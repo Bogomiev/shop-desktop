@@ -9,19 +9,23 @@ const PersonalAccountPage: React.FC = () => {
     const shopId = !isError && meData && meData.shift ? meData.shift.shopId : ''
 
     return (
-        <>
-            <div>
-                <div className="font-extrabold text-xl text-primary flex justify-center">
+        <div className="mx-auto w-full max-w-md p-4">
+            <div className="mb-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    Личный кабинет
+                </div>
+                <div className="mt-1 text-xl font-extrabold text-primary">
                     {meData?.user.name}
                 </div>
-                <TimesheetContainer
-                    user={meData.user}
-                    shopId={shopId}
-                ></TimesheetContainer>
             </div>
-            <br />
+
+            <TimesheetContainer
+                user={meData.user}
+                shopId={shopId}
+            ></TimesheetContainer>
+
             <GoToMain />
-        </>
+        </div>
     )
 }
 

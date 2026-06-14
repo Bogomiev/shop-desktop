@@ -4,6 +4,14 @@ import path from 'path'
 
 export default defineConfig({
     plugins: [react()],
+    server: {
+        proxy: {
+            '/api/v1': {
+                target: 'http://127.0.0.1:4174',
+                changeOrigin: true,
+            },
+        },
+    },
     resolve: {
         alias: {
             api: path.resolve(__dirname, './src/api'),
